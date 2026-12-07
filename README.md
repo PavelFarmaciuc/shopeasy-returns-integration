@@ -3,14 +3,19 @@
 Semester project for the module **Digitalisierung von Geschäftsprozessen** (HKA, WS 2026/27).
 Sprint 2 builds three components for the digitalised returns process of the fictional
 online retailer **ShopEasy GmbH**. Each component represents a system from the to-be process
-(BPMN, Sprint 1) and uses a different integration style. In Sprint 4 they will be called from
-a Camunda workflow.
+(BPMN, Sprint 1) and uses a different integration style.
+
+**Sprint 4:** the components are orchestrated by a Camunda 8 workflow – repository
+[shopeasy-workflow](https://github.com/PavelFarmaciuc/shopeasy-workflow). For this, the REST API
+can now register email returns (`POST /returns`), and the notification service sends real
+customer emails to a test inbox (**Mailpit**). See [Sprint 4 extensions](#sprint-4-extensions).
 
 | Component | Represents | Integration style | Folder |
 |---|---|---|---|
 | **A – Marketplace Returns API** | Return interfaces of Amazon / Zalando | REST (HTTP + JSON), synchronous | `rest_api/` |
 | **B – Article Condition Service** | Automated condition check at goods receipt (WMS) | gRPC (Protocol Buffers), synchronous | `grpc_service/` |
 | **C – Status updates** | Status events between the systems involved | Messaging (RabbitMQ), asynchronous | `messaging/` |
+| Customer emails (Sprint 4) | Notification of the customer | SMTP to Mailpit (test mail server) | `messaging/notification.py` |
 
 ---
 
@@ -35,9 +40,11 @@ flowchart LR
     GC[grpc_service/client.py<br/>WMS scanner] -- CheckCondition --> GRPC
     P[messaging/producer.py<br/>carrier, warehouse, payment] -- status events --> EX
     EX -- "return.status.*" --> Q1
-    EX -- "RECEIVED / REJECTED / REFUNDED" --> Q2
+    EX -- "DENIED / LABEL_SENT / EXPIRED<br/>RECEIVED / REJECTED / REFUNDED" --> Q2
     Q1 --> SU[status_updater.py] -- PATCH status --> API
-    Q2 --> NO[notification.py<br/>simulated emails]
+    Q2 --> NO[notification.py<br/>customer emails]
+    NO -- GET customer email --> API
+    NO -- SMTP --> MP[(Mailpit<br/>inbox :8025)]
     Q1 -. rejected .-> DLQ
 ```
 
@@ -75,7 +82,8 @@ messaging/
   common.py               RabbitMQ settings and topology (exchange, queues, bindings, DLQ)
   producer.py             publishes status events (demo or single event)
   status_updater.py       consumer: updates the status in component A
-  notification.py         consumer: customer emails via SMTP (Mailpit inbox, Sprint 4)
+  notification.py         consumer: customer emails via SMTP to Mailpit (Sprint 4)
+compose.yaml              starts all services incl. RabbitMQ and Mailpit with one command
 bruno/marketplace-returns-api/   Bruno collection: 13 test requests with assertions
 docs/AI_LOG.md            documentation of AI usage
 requirements.txt          Python dependencies
@@ -119,12 +127,15 @@ python -m rest_api.client                         # terminal 2: demo scenario
 
 | Method | Path | Purpose | Responses |
 |---|---|---|---|
-| GET | `/returns?status=…&marketplace=…` | list returns, optional filters | 200, 422 |
+| GET | `/returns?status=…&marketplace=…&channel=…` | list returns, optional filters | 200, 422 |
+| POST | `/returns` | register a return that arrived by email (Sprint 4); idempotent – same `returnId` again returns the existing record | 201, 422 |
 | GET | `/returns/{returnId}` | one return | 200, 404 |
 | GET | `/orders/{orderId}` | order data of a return | 200, 404 |
 | PATCH | `/returns/{returnId}/status` | change the status, body `{"status": "APPROVED"}` | 200, 404, 409, 422 |
 
 Every endpoint additionally answers **401** if the API key is missing or wrong.
+
+Every return has a `channel` (`MARKETPLACE` or `EMAIL`); `marketplace` is only set for marketplace returns.
 
 **Return statuses and allowed transitions** (a state machine, `ALLOWED_TRANSITIONS` in `models.py`)
 
@@ -210,7 +221,8 @@ python -m grpc_tools.protoc -Igrpc_service/generated=grpc_service/protos \
 docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 python -m uvicorn rest_api.main:app --reload    # terminal 1 – component A is updated by C
 python -m messaging.status_updater              # terminal 2 – consumer
-python -m messaging.notification                # terminal 3 – consumer
+docker run -d --name mailpit -p 8025:8025 -p 1025:1025 axllent/mailpit   # test inbox for the emails
+python -m messaging.notification                # terminal 3 – consumer (sends emails to Mailpit)
 python -m messaging.producer                    # terminal 4 – demo scenario
 python -m messaging.producer RET-2026-00457 RECEIVED   # or: one single event
 ```
@@ -249,6 +261,60 @@ The demo scenario sends the complete life cycle of one return, a duplicate event
 idempotently) and three faulty events that end up in the dead-letter queue. Messages sent while
 no consumer is running wait in the queues (visible in the RabbitMQ dashboard).
 
+### Customer emails (notification service)
+
+For every customer-relevant status event, `notification.py` looks up the customer's email address
+in component A (`GET /returns/{id}`) and sends an email via **SMTP**. In this project the SMTP
+server is **Mailpit**: a test mail server that accepts every email but delivers nothing – all
+emails appear in its web inbox at **http://localhost:8025**, so no real customer is ever contacted.
+
+| Status event | Email subject |
+|---|---|
+| DENIED | Your return could not be accepted |
+| LABEL_SENT | Your return label (with link to the label PDF) |
+| EXPIRED | Your return has expired |
+| RECEIVED | We have received your parcel |
+| REJECTED | Your return could not be accepted (item is sent back) |
+| REFUNDED | Your refund has been paid |
+
+| Situation | Reaction |
+|---|---|
+| email sent | `ack` |
+| same `messageId` again (redelivery) | `ack`, no second email |
+| return unknown (404) | `ack` + log – nobody to inform |
+| component A or mail server not reachable | wait 5 s, `nack` with requeue – the email is sent later |
+
+Configuration: `MAIL_HOST` (default `localhost`), `MAIL_PORT` (default `1025`).
+
+---
+
+## Run everything with Docker Compose
+
+```bash
+docker compose up --build -d       # REST API, gRPC service, RabbitMQ, status-updater, notification, Mailpit
+docker compose ps                  # all containers running?
+docker compose logs -f status-updater notification   # follow status updates and sent emails
+docker compose run --rm producer   # optional: demo events
+docker compose down                # stop and remove everything (in-memory data is reset)
+```
+
+Inside Compose the services reach each other by service name (`rest-api`, `rabbitmq`, `mailpit`);
+the addresses come from environment variables in `compose.yaml`. Mailpit's inbox is at
+http://localhost:8025.
+
+---
+
+## Sprint 4 extensions
+
+Changes made so the Camunda workflow ([shopeasy-workflow](https://github.com/PavelFarmaciuc/shopeasy-workflow)) can use the components:
+
+- **`POST /returns`** and the field **`channel`**: returns that arrive by email are registered in the
+  same central return record as marketplace returns, so status updates and emails work for both.
+- **Test data:** RET-2026-00470 (return period exceeded → denied) and RET-2026-00471 (349.90 EUR →
+  4-eye approval) plus their orders and a webshop order for an email return.
+- **Customer emails:** the notification service now covers all customer-relevant statuses and sends
+  real emails via SMTP to **Mailpit** (new service in `compose.yaml`).
+
 ---
 
 ## Security
@@ -259,6 +325,8 @@ no consumer is running wait in the queues (visible in the RabbitMQ dashboard).
   (fallback `dev-secret-key` **for local development only**).
 - Input validation: Pydantic models (422), protobuf enums + `INVALID_ARGUMENT`, allowed status transitions (409).
 - Services listen locally; RabbitMQ's default user `guest` only works from localhost.
+- Mailpit is a test mail server without authentication and must never be used for real emails;
+  production would use an authenticated mail service with TLS.
 
 **Required for production (not implemented in the mocks)**
 - Authorization per client (e.g. OAuth 2.0 scopes: read vs. change status) → 403 for forbidden actions
@@ -277,7 +345,7 @@ no consumer is running wait in the queues (visible in the RabbitMQ dashboard).
 - **Independent services:** component B does not check whether a return exists in component A; combining the services in the right order is the task of the workflow (Sprint 4).
 - **Message ordering:** if events are processed in the wrong order (e.g. RECEIVED before IN_TRANSIT), component A rejects the transition (409) and the event goes to the dead-letter queue.
 - **Duplicates per consumer:** the status updater is idempotent through component A; the notification service remembers processed `messageId`s since its start, so a redelivered event does not send a second email (a restart clears this memory).
-- **Independent consumers:** the notification service also reacts to events the status updater rejected (e.g. an unknown return) – the price of loose coupling.
+- **Independent consumers:** the notification service also reacts to events the status updater rejected (e.g. a forbidden transition) – the price of loose coupling. For an unknown return it sends nothing, because it cannot find a customer address.
 - **Demo hook:** `SIMULATE_SLOW` in component B only exists to demonstrate client deadlines.
 - **Generated gRPC code is committed** so the project runs without running the generator.
 
