@@ -59,10 +59,27 @@ services:
   notification:
     <<: *shopeasy-app
     command: ["python", "-m", "messaging.notification"]
+    environment:
+      MARKETPLACE_API_KEY: ${MARKETPLACE_API_KEY:-dev-secret-key}
+      MARKETPLACE_API_URL: http://rest-api:8000
+      RABBITMQ_HOST: rabbitmq
+      MAIL_HOST: mailpit
+      MAIL_PORT: "1025"
     depends_on:
       rabbitmq:
         condition: service_healthy
+      rest-api:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
     restart: on-failure
+
+  # --- Fake mail server: catches all customer emails, web inbox on port 8025 ------
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"      # web inbox  http://localhost:8025
+      - "1025:1025"      # SMTP (where the notification service sends to)
 
   # --- Demo programs (profile "demo": not started by "up", only via "run") --------
   producer:

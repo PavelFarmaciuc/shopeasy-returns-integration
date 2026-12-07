@@ -23,6 +23,9 @@ NOTIFICATION_QUEUE = "returns.notification"
 BINDINGS = {
     STATUS_UPDATER_QUEUE: ["return.status.*"],            # every status change
     NOTIFICATION_QUEUE: [                                  # only what the customer is told
+        "return.status.DENIED",
+        "return.status.LABEL_SENT",
+        "return.status.EXPIRED",
         "return.status.RECEIVED",
         "return.status.REJECTED",
         "return.status.REFUNDED",

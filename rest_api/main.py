@@ -11,9 +11,11 @@ from fastapi.security import APIKeyHeader
 
 from rest_api.models import (
     ALLOWED_TRANSITIONS,
+    Channel,
     Marketplace,
     Order,
     Return,
+    ReturnCreate,
     ReturnList,
     ReturnStatus,
     StatusUpdate,
@@ -59,14 +61,30 @@ app = FastAPI(
 def list_returns(
     status: Optional[ReturnStatus] = None,
     marketplace: Optional[Marketplace] = None,
+    channel: Optional[Channel] = None,
 ) -> ReturnList:
-    """List all returns, optionally filtered by status and/or marketplace."""
+    """List all returns, optionally filtered by status, marketplace and/or channel."""
     result = list(RETURNS.values())
+    if channel is not None:
+        result = [r for r in result if r.channel == channel]
     if status is not None:
         result = [r for r in result if r.status == status]
     if marketplace is not None:
         result = [r for r in result if r.marketplace == marketplace]
     return ReturnList(data=result)
+
+@app.post("/returns", response_model=Return, status_code=201)
+def create_return(new: ReturnCreate) -> Return:
+    """Register a return that did not come from a marketplace (Sprint 4: email returns).
+    Idempotent: sending the same returnId again returns the existing record instead of a duplicate."""
+    existing = RETURNS.get(new.returnId)
+    if existing is not None:
+        return existing
+    now = datetime.now(timezone.utc)
+    ret = Return(**new.model_dump(), status=ReturnStatus.NEW, updatedAt=now)
+    RETURNS[ret.returnId] = ret
+    return ret
+
 
 @app.get("/returns/{return_id}", response_model=Return)
 def get_return(return_id: str) -> Return:

@@ -75,7 +75,7 @@ messaging/
   common.py               RabbitMQ settings and topology (exchange, queues, bindings, DLQ)
   producer.py             publishes status events (demo or single event)
   status_updater.py       consumer: updates the status in component A
-  notification.py         consumer: simulated customer notifications
+  notification.py         consumer: customer emails via SMTP (Mailpit inbox, Sprint 4)
 bruno/marketplace-returns-api/   Bruno collection: 13 test requests with assertions
 docs/AI_LOG.md            documentation of AI usage
 requirements.txt          Python dependencies
@@ -103,6 +103,7 @@ All commands below are run from the project root with the virtual environment ac
 | 8000 | Component A – REST API (Swagger UI: http://localhost:8000/docs) |
 | 50051 | Component B – gRPC service |
 | 5672 / 15672 | RabbitMQ / RabbitMQ dashboard (http://localhost:15672, `guest` / `guest`) |
+| 8025 / 1025 | Mailpit: customer email inbox (http://localhost:8025) / SMTP |
 
 ---
 
@@ -220,7 +221,7 @@ python -m messaging.producer RET-2026-00457 RECEIVED   # or: one single event
 |---|---|---|
 | `returns.events` | topic exchange | receives all status events; routing key `return.status.<STATUS>` |
 | `returns.status-updater` | queue, binding `return.status.*` | all status changes → PATCH on component A |
-| `returns.notification` | queue, bindings for RECEIVED, REJECTED, REFUNDED | events the customer is informed about |
+| `returns.notification` | queue, bindings for DENIED, LABEL_SENT, EXPIRED, RECEIVED, REJECTED, REFUNDED | events the customer is informed about (emailed via Mailpit, Sprint 4) |
 | `returns.dead-letter` | fanout exchange + queue | messages rejected by a consumer |
 
 Exchanges and queues are **durable**, messages are **persistent** – they survive a broker restart.
@@ -275,7 +276,7 @@ no consumer is running wait in the queues (visible in the RabbitMQ dashboard).
 - **One shared status list:** in reality ShopEasy would keep its own return record and report status changes back to the marketplaces; for the mock the status lives in component A.
 - **Independent services:** component B does not check whether a return exists in component A; combining the services in the right order is the task of the workflow (Sprint 4).
 - **Message ordering:** if events are processed in the wrong order (e.g. RECEIVED before IN_TRANSIT), component A rejects the transition (409) and the event goes to the dead-letter queue.
-- **Duplicates per consumer:** the status updater is idempotent through component A; the notification service does not yet remember processed `messageId`s and would send an email twice.
+- **Duplicates per consumer:** the status updater is idempotent through component A; the notification service remembers processed `messageId`s since its start, so a redelivered event does not send a second email (a restart clears this memory).
 - **Independent consumers:** the notification service also reacts to events the status updater rejected (e.g. an unknown return) – the price of loose coupling.
 - **Demo hook:** `SIMULATE_SLOW` in component B only exists to demonstrate client deadlines.
 - **Generated gRPC code is committed** so the project runs without running the generator.

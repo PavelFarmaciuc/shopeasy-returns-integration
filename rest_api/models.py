@@ -10,6 +10,11 @@ class Marketplace(str, Enum):
     AMAZON = "AMAZON"
     ZALANDO = "ZALANDO"
 
+class Channel(str, Enum):
+    """How a return reached ShopEasy (Sprint 4: marketplace API or email)."""
+    MARKETPLACE = "MARKETPLACE"
+    EMAIL = "EMAIL"
+
 class ReturnStatus(str, Enum):
     """All statuses the return can have in the process."""
     NEW = "NEW"
@@ -54,7 +59,7 @@ class Item(BaseModel):
 
 
 class Customer(BaseModel):
-    customerId: str
+    customerId: Optional[str] = None      # unknown for returns that arrive by email
     email: str
 
 
@@ -62,7 +67,8 @@ class Return(BaseModel):
     """A return request as delivered by the marketplace."""
     returnId: str
     orderId: str
-    marketplace: Marketplace
+    channel: Channel = Channel.MARKETPLACE
+    marketplace: Optional[Marketplace] = None   # only set for marketplace returns
     status: ReturnStatus
     reason: str
     reasonText: str
@@ -76,7 +82,7 @@ class Return(BaseModel):
 class Order(BaseModel):
     """The original order the customer placed."""
     orderId: str
-    marketplace: Marketplace
+    marketplace: Optional[Marketplace] = None   # None = order from the ShopEasy webshop
     orderedAt: datetime
     customer: Customer
     items: list[Item]
@@ -92,3 +98,15 @@ class ReturnList(BaseModel):
 class StatusUpdate(BaseModel):
     """What a client sends to change the status of a return."""
     status: ReturnStatus
+
+
+class ReturnCreate(BaseModel):
+    """What the workflow sends to register a return that arrived by email (Sprint 4)."""
+    returnId: str
+    orderId: str
+    channel: Channel = Channel.EMAIL
+    reason: str
+    reasonText: str = ""
+    requestedAt: datetime
+    items: list[Item]
+    customer: Customer

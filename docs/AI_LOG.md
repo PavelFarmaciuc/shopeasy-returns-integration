@@ -138,3 +138,10 @@ options; I make the decisions and type the code myself, so I understand every pa
 - **Learned:** Messaging decouples sender and receiver in time and space; acknowledge only
   after successful processing; retry technical errors, dead-letter business errors; each
   consumer must handle duplicates itself.
+### 2026-12-01 – Sprint 4: Extensions for the workflow
+- **Task:** Make the services usable from the Camunda workflow (repository `shopeasy-workflow`).
+- **AI:** Generated `POST /returns` (idempotent), the `channel` field, test returns 00470/00471,
+  customer emails for all relevant statuses via SMTP, and Mailpit in `compose.yaml`.
+- **Me:** Decided that email returns are registered in the central return record and that the
+  customer must be informed about denial, label and expiry; tested everything end to end.
+- Details: `shopeasy-workflow/docs/AI_LOG.md`.

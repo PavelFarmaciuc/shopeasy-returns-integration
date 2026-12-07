@@ -10,10 +10,20 @@
       "requestedAt": "2026-09-18T09:14:00Z",
       "updatedAt": "2026-09-18T09:14:00Z",
       "items": [
-        { "sku": "SH-BLZ-042-M", "productName": "Blazer Slim Fit", "quantity": 1, "unitPrice": 89.90, "currency": "EUR" }
+        {
+          "sku": "SH-BLZ-042-M",
+          "productName": "Blazer Slim Fit",
+          "quantity": 1,
+          "unitPrice": 89.9,
+          "currency": "EUR"
+        }
       ],
-      "customer": { "customerId": "CUST-88213", "email": "j.mueller@example.com" },
-      "returnLabelUrl": null
+      "customer": {
+        "customerId": "CUST-88213",
+        "email": "j.mueller@example.com"
+      },
+      "returnLabelUrl": null,
+      "channel": "MARKETPLACE"
     },
     {
       "returnId": "RET-2026-00458",
@@ -25,10 +35,20 @@
       "requestedAt": "2026-09-19T14:30:00Z",
       "updatedAt": "2026-09-19T14:30:00Z",
       "items": [
-        { "sku": "SH-SWT-008-L", "productName": "Strickpullover Wolle", "quantity": 1, "unitPrice": 59.90, "currency": "EUR" }
+        {
+          "sku": "SH-SWT-008-L",
+          "productName": "Strickpullover Wolle",
+          "quantity": 1,
+          "unitPrice": 59.9,
+          "currency": "EUR"
+        }
       ],
-      "customer": { "customerId": "CUST-90122", "email": "a.schmidt@example.com" },
-      "returnLabelUrl": null
+      "customer": {
+        "customerId": "CUST-90122",
+        "email": "a.schmidt@example.com"
+      },
+      "returnLabelUrl": null,
+      "channel": "MARKETPLACE"
     },
     {
       "returnId": "RET-2026-00459",
@@ -40,10 +60,20 @@
       "requestedAt": "2026-09-15T08:05:00Z",
       "updatedAt": "2026-09-15T08:20:00Z",
       "items": [
-        { "sku": "SH-DRS-021-S", "productName": "Sommerkleid Leinen", "quantity": 1, "unitPrice": 69.90, "currency": "EUR" }
+        {
+          "sku": "SH-DRS-021-S",
+          "productName": "Sommerkleid Leinen",
+          "quantity": 1,
+          "unitPrice": 69.9,
+          "currency": "EUR"
+        }
       ],
-      "customer": { "customerId": "CUST-77410", "email": "l.weber@example.com" },
-      "returnLabelUrl": "https://labels.example.com/RET-2026-00459.pdf"
+      "customer": {
+        "customerId": "CUST-77410",
+        "email": "l.weber@example.com"
+      },
+      "returnLabelUrl": "https://labels.example.com/RET-2026-00459.pdf",
+      "channel": "MARKETPLACE"
     },
     {
       "returnId": "RET-2026-00460",
@@ -55,10 +85,20 @@
       "requestedAt": "2026-09-10T19:45:00Z",
       "updatedAt": "2026-09-16T10:12:00Z",
       "items": [
-        { "sku": "SH-SNK-115-42", "productName": "Sneaker Low Weiß", "quantity": 1, "unitPrice": 79.90, "currency": "EUR" }
+        {
+          "sku": "SH-SNK-115-42",
+          "productName": "Sneaker Low Weiß",
+          "quantity": 1,
+          "unitPrice": 79.9,
+          "currency": "EUR"
+        }
       ],
-      "customer": { "customerId": "CUST-65530", "email": "m.fischer@example.com" },
-      "returnLabelUrl": "https://labels.example.com/RET-2026-00460.pdf"
+      "customer": {
+        "customerId": "CUST-65530",
+        "email": "m.fischer@example.com"
+      },
+      "returnLabelUrl": "https://labels.example.com/RET-2026-00460.pdf",
+      "channel": "MARKETPLACE"
     },
     {
       "returnId": "RET-2026-00461",
@@ -70,10 +110,20 @@
       "requestedAt": "2026-09-08T11:00:00Z",
       "updatedAt": "2026-09-17T15:40:00Z",
       "items": [
-        { "sku": "SH-JNS-033-32", "productName": "Jeans Straight Fit", "quantity": 1, "unitPrice": 49.90, "currency": "EUR" }
+        {
+          "sku": "SH-JNS-033-32",
+          "productName": "Jeans Straight Fit",
+          "quantity": 1,
+          "unitPrice": 49.9,
+          "currency": "EUR"
+        }
       ],
-      "customer": { "customerId": "CUST-88213", "email": "j.mueller@example.com" },
-      "returnLabelUrl": "https://labels.example.com/RET-2026-00461.pdf"
+      "customer": {
+        "customerId": "CUST-88213",
+        "email": "j.mueller@example.com"
+      },
+      "returnLabelUrl": "https://labels.example.com/RET-2026-00461.pdf",
+      "channel": "MARKETPLACE"
     },
     {
       "returnId": "RET-2026-00462",
@@ -85,10 +135,70 @@
       "requestedAt": "2026-09-01T09:30:00Z",
       "updatedAt": "2026-09-09T16:00:00Z",
       "items": [
-        { "sku": "SH-JKT-007-M", "productName": "Regenjacke", "quantity": 1, "unitPrice": 99.90, "currency": "EUR" }
+        {
+          "sku": "SH-JKT-007-M",
+          "productName": "Regenjacke",
+          "quantity": 1,
+          "unitPrice": 99.9,
+          "currency": "EUR"
+        }
       ],
-      "customer": { "customerId": "CUST-51207", "email": "t.becker@example.com" },
-      "returnLabelUrl": "https://labels.example.com/RET-2026-00462.pdf"
+      "customer": {
+        "customerId": "CUST-51207",
+        "email": "t.becker@example.com"
+      },
+      "returnLabelUrl": "https://labels.example.com/RET-2026-00462.pdf",
+      "channel": "MARKETPLACE"
+    },
+    {
+      "returnId": "RET-2026-00470",
+      "orderId": "ORD-2026-117501",
+      "channel": "MARKETPLACE",
+      "marketplace": "AMAZON",
+      "status": "NEW",
+      "reason": "CHANGED_MIND",
+      "reasonText": "Doch nicht gebraucht.",
+      "requestedAt": "2026-09-25T12:00:00Z",
+      "updatedAt": "2026-09-25T12:00:00Z",
+      "items": [
+        {
+          "sku": "SH-CHN-021-34",
+          "productName": "Chino Regular",
+          "quantity": 1,
+          "unitPrice": 59.9,
+          "currency": "EUR"
+        }
+      ],
+      "customer": {
+        "customerId": "CUST-77120",
+        "email": "p.schmidt@example.com"
+      },
+      "returnLabelUrl": null
+    },
+    {
+      "returnId": "RET-2026-00471",
+      "orderId": "ORD-2026-118990",
+      "channel": "MARKETPLACE",
+      "marketplace": "ZALANDO",
+      "status": "NEW",
+      "reason": "NOT_AS_DESCRIBED",
+      "reasonText": "Farbe anders als auf dem Foto.",
+      "requestedAt": "2026-09-26T16:45:00Z",
+      "updatedAt": "2026-09-26T16:45:00Z",
+      "items": [
+        {
+          "sku": "SH-JKT-150-L",
+          "productName": "Winterjacke, Gr. L",
+          "quantity": 1,
+          "unitPrice": 349.9,
+          "currency": "EUR"
+        }
+      ],
+      "customer": {
+        "customerId": "CUST-90044",
+        "email": "l.becker@example.com"
+      },
+      "returnLabelUrl": null
     }
   ],
   "orders": [
@@ -96,67 +206,187 @@
       "orderId": "ORD-2026-118932",
       "marketplace": "ZALANDO",
       "orderedAt": "2026-09-10T17:42:00Z",
-      "customer": { "customerId": "CUST-88213", "email": "j.mueller@example.com" },
+      "customer": {
+        "customerId": "CUST-88213",
+        "email": "j.mueller@example.com"
+      },
       "items": [
-        { "sku": "SH-BLZ-042-M", "productName": "Blazer Slim Fit", "quantity": 1, "unitPrice": 89.90, "currency": "EUR" },
-        { "sku": "SH-SHR-017-M", "productName": "Oxford Hemd", "quantity": 1, "unitPrice": 39.90, "currency": "EUR" }
+        {
+          "sku": "SH-BLZ-042-M",
+          "productName": "Blazer Slim Fit",
+          "quantity": 1,
+          "unitPrice": 89.9,
+          "currency": "EUR"
+        },
+        {
+          "sku": "SH-SHR-017-M",
+          "productName": "Oxford Hemd",
+          "quantity": 1,
+          "unitPrice": 39.9,
+          "currency": "EUR"
+        }
       ],
-      "totalAmount": 129.80,
+      "totalAmount": 129.8,
       "currency": "EUR"
     },
     {
       "orderId": "ORD-2026-118940",
       "marketplace": "AMAZON",
       "orderedAt": "2026-09-15T12:10:00Z",
-      "customer": { "customerId": "CUST-90122", "email": "a.schmidt@example.com" },
+      "customer": {
+        "customerId": "CUST-90122",
+        "email": "a.schmidt@example.com"
+      },
       "items": [
-        { "sku": "SH-SWT-008-L", "productName": "Strickpullover Wolle", "quantity": 1, "unitPrice": 59.90, "currency": "EUR" }
+        {
+          "sku": "SH-SWT-008-L",
+          "productName": "Strickpullover Wolle",
+          "quantity": 1,
+          "unitPrice": 59.9,
+          "currency": "EUR"
+        }
       ],
-      "totalAmount": 59.90,
+      "totalAmount": 59.9,
       "currency": "EUR"
     },
     {
       "orderId": "ORD-2026-118955",
       "marketplace": "ZALANDO",
       "orderedAt": "2026-09-11T09:00:00Z",
-      "customer": { "customerId": "CUST-77410", "email": "l.weber@example.com" },
+      "customer": {
+        "customerId": "CUST-77410",
+        "email": "l.weber@example.com"
+      },
       "items": [
-        { "sku": "SH-DRS-021-S", "productName": "Sommerkleid Leinen", "quantity": 1, "unitPrice": 69.90, "currency": "EUR" }
+        {
+          "sku": "SH-DRS-021-S",
+          "productName": "Sommerkleid Leinen",
+          "quantity": 1,
+          "unitPrice": 69.9,
+          "currency": "EUR"
+        }
       ],
-      "totalAmount": 69.90,
+      "totalAmount": 69.9,
       "currency": "EUR"
     },
     {
       "orderId": "ORD-2026-119002",
       "marketplace": "AMAZON",
       "orderedAt": "2026-09-05T20:15:00Z",
-      "customer": { "customerId": "CUST-65530", "email": "m.fischer@example.com" },
+      "customer": {
+        "customerId": "CUST-65530",
+        "email": "m.fischer@example.com"
+      },
       "items": [
-        { "sku": "SH-SNK-115-42", "productName": "Sneaker Low Weiß", "quantity": 1, "unitPrice": 79.90, "currency": "EUR" }
+        {
+          "sku": "SH-SNK-115-42",
+          "productName": "Sneaker Low Weiß",
+          "quantity": 1,
+          "unitPrice": 79.9,
+          "currency": "EUR"
+        }
       ],
-      "totalAmount": 79.90,
+      "totalAmount": 79.9,
       "currency": "EUR"
     },
     {
       "orderId": "ORD-2026-119010",
       "marketplace": "ZALANDO",
       "orderedAt": "2026-09-02T13:25:00Z",
-      "customer": { "customerId": "CUST-88213", "email": "j.mueller@example.com" },
+      "customer": {
+        "customerId": "CUST-88213",
+        "email": "j.mueller@example.com"
+      },
       "items": [
-        { "sku": "SH-JNS-033-32", "productName": "Jeans Straight Fit", "quantity": 1, "unitPrice": 49.90, "currency": "EUR" }
+        {
+          "sku": "SH-JNS-033-32",
+          "productName": "Jeans Straight Fit",
+          "quantity": 1,
+          "unitPrice": 49.9,
+          "currency": "EUR"
+        }
       ],
-      "totalAmount": 49.90,
+      "totalAmount": 49.9,
       "currency": "EUR"
     },
     {
       "orderId": "ORD-2026-119023",
       "marketplace": "AMAZON",
       "orderedAt": "2026-08-28T10:00:00Z",
-      "customer": { "customerId": "CUST-51207", "email": "t.becker@example.com" },
+      "customer": {
+        "customerId": "CUST-51207",
+        "email": "t.becker@example.com"
+      },
       "items": [
-        { "sku": "SH-JKT-007-M", "productName": "Regenjacke", "quantity": 1, "unitPrice": 99.90, "currency": "EUR" }
+        {
+          "sku": "SH-JKT-007-M",
+          "productName": "Regenjacke",
+          "quantity": 1,
+          "unitPrice": 99.9,
+          "currency": "EUR"
+        }
       ],
-      "totalAmount": 99.90,
+      "totalAmount": 99.9,
+      "currency": "EUR"
+    },
+    {
+      "orderId": "ORD-2026-117501",
+      "marketplace": "AMAZON",
+      "orderedAt": "2026-08-01T10:05:00Z",
+      "customer": {
+        "customerId": "CUST-77120",
+        "email": "p.schmidt@example.com"
+      },
+      "items": [
+        {
+          "sku": "SH-CHN-021-34",
+          "productName": "Chino Regular",
+          "quantity": 1,
+          "unitPrice": 59.9,
+          "currency": "EUR"
+        }
+      ],
+      "totalAmount": 59.9,
+      "currency": "EUR"
+    },
+    {
+      "orderId": "ORD-2026-118990",
+      "marketplace": "ZALANDO",
+      "orderedAt": "2026-09-20T08:30:00Z",
+      "customer": {
+        "customerId": "CUST-90044",
+        "email": "l.becker@example.com"
+      },
+      "items": [
+        {
+          "sku": "SH-JKT-150-L",
+          "productName": "Winterjacke, Gr. L",
+          "quantity": 1,
+          "unitPrice": 349.9,
+          "currency": "EUR"
+        }
+      ],
+      "totalAmount": 349.9,
+      "currency": "EUR"
+    },
+    {
+      "orderId": "ORD-2026-120001",
+      "marketplace": null,
+      "orderedAt": "2026-11-24T14:10:00Z",
+      "customer": {
+        "customerId": "CUST-91001",
+        "email": "anna.mueller@example.com"
+      },
+      "items": [
+        {
+          "sku": "JK-WIN-118-M",
+          "productName": "Winterjacke Alpine",
+          "quantity": 1,
+          "unitPrice": 129.9,
+          "currency": "EUR"
+        }
+      ],
+      "totalAmount": 129.9,
       "currency": "EUR"
     }
   ]

@@ -35,8 +35,11 @@ class MarketplaceClient:
             raise ApiError(response.status_code, response.json().get("detail"))
         return response.json()
 
-    def list_returns(self, status: str | None = None, marketplace: str | None = None) -> list[dict]:
+    def list_returns(self, status: str | None = None, marketplace: str | None = None,
+                     channel: str | None = None) -> list[dict]:
         params = {}
+        if channel:
+            params["channel"] = channel
         if status:
             params["status"] = status
         if marketplace:
@@ -48,6 +51,10 @@ class MarketplaceClient:
 
     def get_order(self, order_id: str) -> dict:
         return self._request("GET", f"/orders/{order_id}")
+
+    def create_return(self, data: dict) -> dict:
+        """Register a new return (used by the Sprint 4 workflow for email returns)."""
+        return self._request("POST", "/returns", json=data)
 
     def update_status(self, return_id: str, new_status: str) -> dict:
         return self._request("PATCH", f"/returns/{return_id}/status", json={"status": new_status})
